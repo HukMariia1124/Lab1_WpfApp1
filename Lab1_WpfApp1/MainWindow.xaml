@@ -1,0 +1,211 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:av="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="av" x:Class="Lab1_WpfApp1.MainWindow"
+        Title="Лабораторна робота №1"
+        WindowState="Maximized">
+
+    <Window.Resources>
+        <Style TargetType="{x:Type TextBox}">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Width" Value="60"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="HorizontalContentAlignment" Value="Right"/>
+        </Style>
+        <Style TargetType="{x:Type Button}">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="20"/>
+        </Style>
+        <Style TargetType="{x:Type TextBlock}">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="{x:Type GroupBox}">
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="22"/>
+        </Style>
+    </Window.Resources>
+
+    <TabControl>
+        <!-- Вкладка системи рівнянь -->
+        <TabItem Header="Система рівнянь">
+            <ScrollViewer>
+                <StackPanel Margin="20" VerticalAlignment="Center">
+                    <GroupBox Header="Система двох лінійних рівнянь" FontWeight="Bold">
+                        <StackPanel>
+                            <TextBlock Text="Перше рівняння: a₁x + b₁y = c₁" FontWeight="Normal"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="a₁:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtA1"/>
+                                <TextBlock Text="b₁:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtB1"/>
+                                <TextBlock Text="c₁:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtC1"/>
+                            </StackPanel>
+
+                            <TextBlock Text="Друге рівняння: a₂x + b₂y = c₂" FontWeight="Normal" Margin="0,10,0,0"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="a₂:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtA2"/>
+                                <TextBlock Text="b₂:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtB2"/>
+                                <TextBlock Text="c₂:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtC2"/>
+                            </StackPanel>
+
+                            <Button x:Name="btnSolveSystem" Content="Розв'язати систему" Click="BtnSolveSystem_Click" 
+                                        Background="LightCoral" FontWeight="Bold"/>
+
+                            <TextBlock x:Name="txtSystemResult" FontWeight="Bold" Foreground="DarkBlue" 
+                                         TextWrapping="Wrap" Margin="0,10"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Перевірка точки" Margin="0,20" FontWeight="Bold">
+                        <StackPanel>
+                            <TextBlock Text="Перевірити, чи є точка розв'язком:" FontWeight="Normal"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="x:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPointX" Width="115"/>
+                                <TextBlock Text="y:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPointY" Width="115"/>
+                            </StackPanel>
+                            <Button x:Name="btnCheckPoint" Content="Перевірити точку" Click="BtnCheckPoint_Click"
+                                        Background="PaleGoldenrod"/>
+                            <TextBlock x:Name="txtPointResult" FontWeight="Bold" Foreground="DarkGreen"/>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+
+        <!-- Вкладка трикутника -->
+        <TabItem Header="Трикутник">
+            <ScrollViewer>
+                <StackPanel Margin="20" VerticalAlignment="Center">
+                    <GroupBox Header="Параметри трикутника" FontWeight="Bold">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="Сторона a:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtSideA"/>
+                                <TextBlock Text="Сторона b:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtSideB"/>
+                                <TextBlock Text="Сторона c:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtSideC"/>
+                            </StackPanel>
+
+                            <Button x:Name="btnCalculateTriangle" Content="Обчислити параметри" 
+                                        Click="BtnCalculateTriangle_Click" Background="LightGreen" FontWeight="Bold"/>
+
+                            <StackPanel>
+                                <TextBlock x:Name="txtTriangleInfo" FontWeight="Bold"/>
+                                <TextBlock x:Name="txtTriangleArea" Foreground="DarkRed"/>
+                                <TextBlock x:Name="txtTrianglePerimeter" Foreground="DarkRed"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Порівняння з другим трикутником" FontWeight="Bold">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="Сторона a2:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtSideA2"/>
+                                <TextBlock Text="Сторона b2:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtSideB2"/>
+                                <TextBlock Text="Сторона c2:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtSideC2"/>
+                            </StackPanel>
+
+                            <Button x:Name="btnTriangleСomparison" Content="Порівняти трикутники" 
+                    Click="BtnTriangleСomparison_Click" Background="LightBlue" FontWeight="Bold"/>
+
+                            <TextBlock x:Name="txtTrianglesEqual" FontWeight="Bold"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Множення сторін на число" FontWeight="Bold">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="Число:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtTriangleFactor"/>
+                            </StackPanel>
+
+                            <Button x:Name="btnTriangleFactor" Content="Помножити параметри трикутника на число" 
+                    Click="BtnTriangleFactor_Click" Background="Orchid" FontWeight="Bold"/>
+
+                            <TextBlock x:Name="txtTriangle" FontWeight="Bold"/>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <!-- Вкладка Призми -->
+        <TabItem Header="Призма">
+            <ScrollViewer>
+                <StackPanel Margin="20" VerticalAlignment="Center">
+                    <GroupBox Header="Параметри призми" FontWeight="Bold">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="Сторона a:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPrizmSideA"/>
+                                <TextBlock Text="Сторона b:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPrizmSideB"/>
+                                <TextBlock Text="Сторона c:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPrizmSideC"/>
+                                <TextBlock Text="Висота h:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPrizmSideH"/>
+                            </StackPanel>
+
+                            <Button x:Name="btnCalculatePrizm" Content="Обчислити параметри" 
+                                        Click="BtnCalculatePrizm_Click" Background="LightGreen" FontWeight="Bold"/>
+
+                            <StackPanel>
+                                <TextBlock x:Name="txtPrizmInfo" FontWeight="Bold"/>
+                                <TextBlock x:Name="txtPrizmVolume" Foreground="DarkRed"/>
+                                <TextBlock x:Name="txtPrizmArea" Foreground="DarkRed"/>
+                                <TextBlock x:Name="txtPrizmPerimeter" Foreground="DarkRed"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Порівняння з другим трикутником" FontWeight="Bold">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="Сторона a2:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPrizmSideA2"/>
+                                <TextBlock Text="Сторона b2:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPrizmSideB2"/>
+                                <TextBlock Text="Сторона c2:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPrizmSideC2"/>
+                                <TextBlock Text="Сторона h2:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPrizmSideH2"/>
+                            </StackPanel>
+
+                            <Button x:Name="btnPrizmСomparison" Content="Порівняти призми" 
+                    Click="BtnPrizmСomparison_Click" Background="LightBlue" FontWeight="Bold"/>
+
+                            <TextBlock x:Name="txtPrizmsEqual" FontWeight="Bold"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Множення сторін на число" FontWeight="Bold">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="Число:" FontWeight="Normal"/>
+                                <TextBox x:Name="txtPrizmFactor"/>
+                            </StackPanel>
+
+                            <Button x:Name="btnPrizmFactor" Content="Помножити параметри призми на число" 
+                    Click="BtnPrizmFactor_Click" Background="Orchid" FontWeight="Bold"/>
+
+                            <TextBlock x:Name="txtPrizm" FontWeight="Bold"/>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</Window>
