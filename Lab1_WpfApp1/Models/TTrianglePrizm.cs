@@ -39,7 +39,7 @@ namespace Lab1_WpfApp1.Models
 
         public override string ToString()
         {
-            return $"Трикутна призма: основа - {base.ToString()}, висота = {h}";
+            return $"Трикутна призма: основа - {base.ToString()}, висота - h={h}";
         }
         public new double Perimeter()
         {
