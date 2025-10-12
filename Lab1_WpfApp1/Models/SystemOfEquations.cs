@@ -72,6 +72,11 @@ namespace Lab1_WpfApp1.Models
             {
                 if (Math.Abs(Dx) < eps && Math.Abs(Dy) < eps)
                 {
+                    if ((Math.Abs(a1) < eps && Math.Abs(b1) < eps && Math.Abs(c1) > eps) ||
+                    (Math.Abs(a2) < eps && Math.Abs(b2) < eps && Math.Abs(c2) > eps))
+                    {
+                        return ("Система не має розв'язків");
+                    }
                     return ("Система має нескінченну кількість розв'язків");
                 }
                 else
