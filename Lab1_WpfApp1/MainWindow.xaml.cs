@@ -76,6 +76,8 @@ namespace Lab1_WpfApp1
                 double y = double.Parse(txtPointY.Text);
 
                 txtPointResult.Text = currentSystem.Check((x, y));
+                if (txtPointResult.Text=="Точка Є розв'язком системи!") txtPointResult.Foreground = Brushes.Green;
+                else txtPointResult.Foreground = Brushes.Red;
             }
             catch (FormatException)
             {

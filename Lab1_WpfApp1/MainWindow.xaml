@@ -171,7 +171,7 @@
                         </StackPanel>
                     </GroupBox>
 
-                    <GroupBox Header="Порівняння з другим трикутником" FontWeight="Bold">
+                    <GroupBox Header="Порівняння з другою призмою" FontWeight="Bold">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <TextBlock Text="Сторона a2:" FontWeight="Normal"/>
